@@ -209,7 +209,12 @@ CREATE TABLE coordenacao_atividade OF coordenacao_atividade_udt (
     atividade SCOPE IS atividade
 );
 /
-
+/*Views*/
+create or replace view vw_pacotes_por_apartamento as
+select 
+    p.apartamento.nome_aco, 
+    p.pacote.nome_pacote
+from pacote_apartament_duplo_tab p;
 /* 1. TABELAS DE ENTIDADES INDEPENDENTES */
 
 /* grupo_familiar */
