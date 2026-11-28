@@ -215,6 +215,27 @@ select
     p.apartamento.nome_aco, 
     p.pacote.nome_pacote
 from pacote_apartament_duplo_tab p;
+
+/*Triggers*/
+/*Impede que chalé seja reservado por apenas uma pessoa*/
+CREATE OR REPLACE TRIGGER trg_valida_reserva_acomodacao
+BEFORE INSERT OR UPDATE ON reserva_acomodacao
+FOR EACH ROW
+DECLARE
+    v_acomodacao acomodacao_udt;
+BEGIN
+    SELECT DEREF(:NEW.acomodacao) INTO v_acomodacao FROM DUAL;
+
+    IF v_acomodacao IS OF (chale_udt) THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Erro: Chalés devem ser reservados exclusivamente na tabela reserva_chale.');
+    END IF;
+    
+    IF v_acomodacao IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Erro: Acomodação informada não existe.');
+    END IF;
+END;
+/
+
 /* 1. TABELAS DE ENTIDADES INDEPENDENTES */
 
 /* grupo_familiar */
