@@ -57,7 +57,6 @@ $(document).ready( function () {
 
 
     $("#form-chamado").on("submit", function (event) {
-        event.preventDefault();
         let valido = true;
 
         $(".mensagem-erro").hide().text("");
@@ -116,6 +115,8 @@ $(document).ready( function () {
             $("#contador-caracteres")
                 .removeClass("alerta-limite")
                 .text(`${LIMITE_CARACTERES} caracteres restantes`);
+        }else{
+            event.preventDefault();
         }
 
     });
