@@ -2,6 +2,9 @@ CREATE DATABASE IF NOT EXISTS f1x_th1s
 DEFAULT CHARACTER SET utf8mb4
 DEFAULT COLLATE utf8mb4_unicode_ci;
 
+CREATE USER 'f1x_user'@'localhost' INDENTIFIED BY 'senha0413';
+GRANT ALL PRIVILEGES ON f1x_th1s.* TO 'f1x_user'@'localhost';
+
 USE f1x_th1s;
 
 CREATE TABLE planos (
@@ -39,3 +42,8 @@ CREATE TABLE chamados (
         ON UPDATE CASCADE
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+INSERT INTO planos (id_plano, nome_plano, valor_mensal, limite_diario, tempo_resposta) VALUES
+(1, 'Plano Gratuito', 0.00, 5, 'Até 48 horas'),
+(2, 'Plano Pro', 29.99, 15, 'Até 5 horas (Crítica)'),
+(3, 'Plano VIP', 59.99, NULL, 'Até 1 hora (Qualquer prioridade)');

@@ -110,7 +110,6 @@ $(document).ready( function () {
 
         if (valido) {
             alert("Chamado aberto com sucesso! Nossa equipe entrará em contato.");
-            this.reset();
             $(".campo-dinamico").hide();
             $("#contador-caracteres")
                 .removeClass("alerta-limite")

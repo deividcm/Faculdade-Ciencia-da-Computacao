@@ -1,8 +1,8 @@
 <?php
 $host = 'localhost';
 $dbname = 'f1x_th1s';
-$usuario = 'root';      
-$senha = '';            
+$usuario = 'f1x_user';      
+$senha = 'senha0413';            
 
 try {
     $pdo = new PDO(
